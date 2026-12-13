@@ -18,7 +18,7 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="ViMai Kids — học vui mỗi ngày, ứng dụng giáo dục cho trẻ em Việt Nam 3–7 tuổi">
+  <meta name="description" content="ViMai Kids là app học tập cho bé 3–7 tuổi của ViMai, dành cho gia đình Việt ở Nhật: giữ tiếng Việt, làm quen tiếng Nhật, có giọng đọc hướng dẫn. Tải trên App Store.">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -29,8 +29,13 @@
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png?v=2"/>
 
-  <title>ViMai Kids</title>
+  <title>ViMai Kids – App học tiếng Việt, tiếng Nhật cho bé 3–7 tuổi | ViMai</title>
   <link rel="canonical" href="https://kids.vimai.jp/">
+  <meta property="og:site_name" content="ViMai">
+  <meta property="og:title" content="ViMai Kids – App học tiếng Việt, tiếng Nhật cho bé 3–7 tuổi">
+  <meta property="og:url" content="https://kids.vimai.jp/">
+  <meta property="og:type" content="website">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"MobileApplication","@id":"https://kids.vimai.jp/#app","name":"ViMai Kids","url":"https://kids.vimai.jp/","operatingSystem":"iOS","applicationCategory":"EducationalApplication","inLanguage":["vi","ja"],"installUrl":"https://apps.apple.com/jp/app/vimai-kids/id6825573148","sameAs":["https://apps.apple.com/jp/app/vimai-kids/id6825573148"],"publisher":{"@id":"https://vimai.jp/#organization"},"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},{"@type":"Organization","@id":"https://vimai.jp/#organization","name":"ViMai","url":"https://vimai.jp"}]}</script>
   <link rel="manifest" href="manifest.json">
   <style>
     html, body {
@@ -52,9 +57,20 @@
       touch-action: none;
       overscroll-behavior: none;
     }
+    /* Static text for search engines; once Flutter draws its first frame it is moved out of view (kept in the DOM). */
+    #seo-home { max-width: 680px; margin: 0 auto; padding: 24px 16px; color: #333; font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    #seo-home h1 { font-size: 24px; line-height: 1.25; }
+    html.app-ready #seo-home { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   </style>
 </head>
 <body>
+  <main id="seo-home" lang="vi">
+    <h1>ViMai Kids – app học tập cho bé 3–7 tuổi</h1>
+    <p>ViMai Kids giúp bé ở gia đình Việt tại Nhật vừa giữ tiếng Việt vừa làm quen tiếng Nhật. Mọi nội dung đều có giọng đọc hướng dẫn, bé chưa biết đọc vẫn tự chơi được.</p>
+    <p><a href="https://apps.apple.com/jp/app/vimai-kids/id6825573148">Tải ViMai Kids trên App Store</a> · <a href="https://kids.vimai.jp/privacy">Chính sách quyền riêng tư</a></p>
+    <p>ViMai Kids là sản phẩm của <a href="https://vimai.jp/">ViMai</a>: ứng dụng cho người Việt học tập, làm việc và sống tại Nhật.</p>
+  </main>
+
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader
@@ -95,6 +111,13 @@
         return e.userChoice.then(function (c) { return c && c.outcome ? c.outcome : 'dismissed'; },
           function () { return 'dismissed'; });
       };
+    })();
+  </script>
+  <script>
+    (function () {
+      function ready() { document.documentElement.classList.add('app-ready'); }
+      window.addEventListener('flutter-first-frame', ready, true);
+      document.addEventListener('flutter-first-frame', ready, true);
     })();
   </script>
   <script src="flutter_bootstrap.js" async></script>
